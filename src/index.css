@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(30 10% 86%);
+  --color-input: hsl(30 10% 86%);
+  --color-ring: hsl(240 5.9% 10%);
+  --color-background: hsl(40 20% 98%); /* Warm Parchment / Ivory */
+  --color-foreground: hsl(240 10% 3.9%); /* Deep Charcoal */
+  
+  --color-card: hsl(0 0% 100%); /* Pure White Card */
+  --color-card-foreground: hsl(240 10% 3.9%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(240 10% 3.9%);
+  
+  --color-primary: hsl(240 5.9% 10%);
+  --color-primary-foreground: hsl(0 0% 98%);
+  --color-secondary: hsl(240 4.8% 95.9%);
+  --color-secondary-foreground: hsl(240 5.9% 10%);
+  --color-muted: hsl(240 4.8% 95.9%);
+  --color-muted-foreground: hsl(240 3.8% 46.1%);
+  --color-accent: hsl(240 4.8% 95.9%);
+  --color-accent-foreground: hsl(240 5.9% 10%);
+  
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow-amber: glow-amber-light 2s infinite ease-in-out;
+  --animate-glow-rose: glow-rose-light 1.5s infinite ease-in-out;
+  --animate-glow-emerald: glow-emerald-light 3s infinite ease-in-out;
+
+  @keyframes glow-amber-light {
+    0%, 100% {
+      box-shadow: 0 0 4px rgba(217, 119, 6, 0.15), inset 0 0 2px rgba(217, 119, 6, 0.05);
+      border-color: rgba(217, 119, 6, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 10px rgba(217, 119, 6, 0.35), inset 0 0 6px rgba(217, 119, 6, 0.1);
+      border-color: rgba(217, 119, 6, 0.55);
+    }
+  }
+
+  @keyframes glow-rose-light {
+    0%, 100% {
+      box-shadow: 0 0 4px rgba(225, 29, 72, 0.15), inset 0 0 2px rgba(225, 29, 72, 0.05);
+      border-color: rgba(225, 29, 72, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.4), inset 0 0 8px rgba(225, 29, 72, 0.15);
+      border-color: rgba(225, 29, 72, 0.6);
+    }
+  }
+
+  @keyframes glow-emerald-light {
+    0%, 100% {
+      box-shadow: 0 0 3px rgba(5, 150, 105, 0.1);
+    }
+    50% {
+      box-shadow: 0 0 8px rgba(5, 150, 105, 0.25);
+    }
+  }
+}
+
+/* Custom base layer styles */
+@layer base {
+  body {
+    background-color: hsl(40 20% 98%);
+    color: hsl(240 10% 3.9%);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Modern Premium Light Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(245, 245, 244, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 211, 209, 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 162, 158, 0.9);
+}
+
+/* Premium Warm Light Glassmorphism panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(120, 113, 108, 0.12);
+  box-shadow: 0 4px 20px -2px rgba(120, 113, 108, 0.05), 0 2px 8px -1px rgba(120, 113, 108, 0.03);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(120, 113, 108, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -3px rgba(120, 113, 108, 0.08), 0 4px 12px -2px rgba(120, 113, 108, 0.04);
+}
+
+/* Print Invoice Styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-invoice-area, .print-invoice-area * {
+    visibility: visible;
+  }
+  .print-invoice-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Thermal Font Emulation */
+.font-thermal {
+  font-family: 'Courier New', Courier, monospace;
+}
